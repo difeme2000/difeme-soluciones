@@ -188,6 +188,42 @@ footer{padding-block:32px;color:var(--ash);font-size:14px}
   #bar{display:none}
   *{transition-duration:.01ms!important}
 }
+/* Movimiento: entrada escalonada, deslizamiento de operadores, sombreado al pasar el cursor y líneas que se dibujan. */
+@keyframes lift{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes drift{to{transform:translate(8%,6%) scale(1.15)}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes sweep{to{background-size:100% 4px}}
+@keyframes blink{50%{opacity:.3}}
+.rise{animation:lift .7s var(--ease) both;animation-delay:calc(var(--i,0)*90ms)}
+.kicker::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--flow);vertical-align:middle;animation:blink 2.2s ease-in-out infinite}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-30%;right:-10%;width:70%;height:140%;background:radial-gradient(closest-side,rgba(232,96,28,.20),transparent);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.hero .wrap{position:relative;z-index:1}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .7s var(--ease);pointer-events:none}
+.btn:hover::after{left:120%}
+h2{background:linear-gradient(var(--flow),var(--flow)) 0 100%/0% 4px no-repeat;padding-bottom:8px}
+h2.in{animation:sweep .9s var(--ease) .15s forwards}
+.group,.spec{transition:translate .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.group:hover,.spec:hover{translate:0 -4px;box-shadow:0 22px 40px -28px rgba(6,42,84,.55);border-color:color-mix(in srgb,var(--flow) 45%,var(--line))}
+.steps li{transition:border-color .3s var(--ease)}
+.steps li:hover{border-top-color:var(--flow)}
+.steps li:hover::before{color:var(--flow)}
+.ticker{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-run{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker:hover .ticker-run{animation-play-state:paused}
+.utilities .ticker ul{flex-wrap:nowrap;justify-content:flex-start;gap:56px;padding-right:56px;margin:0}
+.utilities .ticker li{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  .rise,.hero::before,.kicker::before,.ticker-run,h2.in{animation:none!important}
+  .rise{opacity:1}
+  h2{background-size:100% 4px}
+  .ticker{overflow-x:auto;-webkit-mask:none;mask:none}
+  .ticker ul[aria-hidden="true"]{display:none}
+  .btn::after{display:none}
+  .group:hover,.spec:hover{translate:none}
+}
+
 @media print{header.top{position:static}.head,.group,.steps li,.spec,.contact>*{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -229,20 +265,20 @@ footer{padding-block:32px;color:var(--ash);font-size:14px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="kicker"><span class="es">Ingeniería eléctrica · Colombia</span><span class="en">Electrical engineering · Colombia</span></span>
-      <h1><span class="es">Diseños eléctricos que pasan la revisión del operador.</span><span class="en">Electrical designs that clear utility review.</span></h1>
-      <p class="lead"><span class="es">Diseño en baja y media tensión, memorias RETIE, trámites ante operadores de red y presupuestos por precios unitarios.</span><span class="en">Low and medium voltage design, RETIE reports, utility approvals and unit-price cost estimates.</span></p>
-      <div class="actions">
+      <span class="kicker rise" style="--i:0"><span class="es">Ingeniería eléctrica · Colombia</span><span class="en">Electrical engineering · Colombia</span></span>
+      <h1 class="rise" style="--i:1"><span class="es">Diseños eléctricos que pasan la revisión del operador.</span><span class="en">Electrical designs that clear utility review.</span></h1>
+      <p class="lead rise" style="--i:2"><span class="es">Diseño en baja y media tensión, memorias RETIE, trámites ante operadores de red y presupuestos por precios unitarios.</span><span class="en">Low and medium voltage design, RETIE reports, utility approvals and unit-price cost estimates.</span></p>
+      <div class="actions rise" style="--i:3">
         <a class="btn" href="#contacto"><span class="es">Solicitar cotización</span><span class="en">Request a quote</span></a>
         <a class="btn out" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
       </div>
-      <div class="signer">
+      <div class="signer rise" style="--i:4">
         <b>Diego Fernando Medina</b>
         <span><span class="es"><span>Ingeniero Electricista, Universidad Tecnológica de Pereira</span><span>Tecnólogo Electrónico, Universidad del Valle</span></span><span class="en"><span>Electrical Engineer, Universidad Tecnológica de Pereira</span><span>Electronics Technologist, Universidad del Valle</span></span></span>
       </div>
     </div>
 
-    <figure class="sheet diagram">
+    <figure class="sheet diagram rise" style="--i:3">
       <svg viewBox="0 0 400 308" role="img" aria-label="Diagrama unifilar: red de media tensión, cortacircuito, transformador, barraje, medidores y cargas / Single-line diagram: MV line, fused cutout, transformer, busbar, meters and loads">
           <path class="ln" d="M200 14V36M200 64V78M200 140V186"/><path class="flow" d="M200 14V36M200 64V78M200 140V186"/>
           <rect class="node" x="193" y="36" width="14" height="28" rx="2"/><path class="ln" d="M200 36V64"/>
@@ -270,7 +306,7 @@ footer{padding-block:32px;color:var(--ash);font-size:14px}
 <section class="utilities" aria-label="Operadores de red / Utilities">
   <div class="wrap">
     <p><span class="es">Operadores de red con los que he tramitado</span><span class="en">Utilities I have filed with</span></p>
-    <ul><li>Energía de Pereira (EEP)</li><li>CHEC</li><li>CENS</li><li>Air-e</li><li>Afinia</li><li>ENERGUA</li><li>Celsia</li><li>Enel</li><li>CEO</li></ul>
+    <div class="ticker"><div class="ticker-run"><ul><li>Energía de Pereira (EEP)</li><li>CHEC</li><li>CENS</li><li>Air-e</li><li>Afinia</li><li>ENERGUA</li><li>Celsia</li><li>Enel</li><li>CEO</li></ul><ul aria-hidden="true"><li>Energía de Pereira (EEP)</li><li>CHEC</li><li>CENS</li><li>Air-e</li><li>Afinia</li><li>ENERGUA</li><li>Celsia</li><li>Enel</li><li>CEO</li></ul></div></div>
   </div>
 </section>
 
@@ -556,5 +592,6 @@ footer{padding-block:32px;color:var(--ash);font-size:14px}
 })();
 
 </script>
+<script>(function(){var h=document.querySelectorAll("h2");if(!("IntersectionObserver"in window)){h.forEach(function(e){e.classList.add("in")});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.6});h.forEach(function(e){o.observe(e)})})();</script>
 </body>
 </html>

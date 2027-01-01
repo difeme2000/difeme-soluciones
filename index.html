@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/recorrido/0w.webp" media="(min-aspect-ratio:85/100)">
+<link rel="preload" as="image" href="img/recorrido/0m.webp" media="(max-aspect-ratio:84/100)">
 <style>
 /* Plan: hoja de plano de ingeniería. Azul y naranja del logo, titulares Jost, texto IBM Plex Sans, datos técnicos en Plex Mono. */
 :root{
@@ -71,8 +73,8 @@ nav a:hover,nav a[aria-current]{border-bottom-color:var(--flow)}
 .btn.out{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.out:hover{background:var(--soft);filter:none}
 
-/* Recorrido: afiche ilustrado que avanza con el scroll */
-#recorrido{position:relative;background:#a9d3e6;color:#0f2440}
+/* Recorrido: escenas realistas que avanzan con el scroll */
+#recorrido{position:relative;background:#0b1a30;color:#fff}
 .viaje #recorrido{height:720vh;margin-top:-67px}
 .marco{position:relative;overflow:hidden}
 .viaje .marco{position:sticky;top:0;height:100vh;height:100svh}
@@ -88,10 +90,9 @@ html:not(.viaje) #escena,html:not(.viaje) .pista,html:not(.viaje) #auto{display:
 .esc p{font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:44ch}
 .esc .actions{margin-top:22px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.viaje .esc.luz{color:#fff}
 .esc .btn{background:#b8430f;border-color:#b8430f;color:#fff}
-.esc .btn.out{background:rgba(255,255,255,.72);border-color:#0f2440;color:#0f2440}
-.viaje .esc.luz .btn.out{background:rgba(7,26,56,.6);border-color:rgba(255,255,255,.7);color:#fff}
+.esc .btn.out{background:rgba(7,20,42,.5);border-color:rgba(255,255,255,.75);color:#fff}
+.esc .btn.out:hover{background:rgba(7,20,42,.8)}
 .pista{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2}
 #auto{min-height:44px;padding:8px 20px;border:0;border-radius:22px;background:#0f2440;color:#fff;font:600 15px/1.2 var(--f-body);cursor:pointer;white-space:nowrap;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 #auto:hover{background:#1d3f70}
@@ -99,10 +100,9 @@ html:not(.viaje) #escena,html:not(.viaje) .pista,html:not(.viaje) #auto{display:
 #auto[aria-pressed="true"] .alto{display:inline}
 @media(max-height:480px){.viaje .esc{top:62px}.esc p{font-size:15px}.esc .actions{margin-top:10px}}
 
-/* La barra flota sobre el afiche y se vuelve sólida al salir */
+/* La barra flota sobre las escenas y se vuelve sólida al salir */
 .viaje header.top{transition:background-color .3s,border-color .3s}
-header.top.sobre{background:transparent;backdrop-filter:none;border-color:transparent;--ink:#0f2440;--ash:#0f2440;--line:rgba(15,36,64,.4);--soft:rgba(255,255,255,.4)}
-header.top.claro{--ink:#fff;--ash:#fff;--line:rgba(255,255,255,.5);--soft:rgba(255,255,255,.16)}
+header.top.sobre{background:transparent;backdrop-filter:none;border-color:transparent;--ink:#fff;--ash:#fff;--line:rgba(255,255,255,.5);--soft:rgba(255,255,255,.16)}
 header.top.sobre .btn{background:#b8430f;border-color:#b8430f;color:#fff}
 @media(max-width:900px){header.top.sobre:has(nav.open){background:#0f2440;--ink:#fff;--ash:#fff;--line:rgba(255,255,255,.25)}header.top.sobre nav.open{background:#0f2440}}
 
@@ -243,9 +243,9 @@ h2.in{animation:sweep .9s var(--ease) .15s forwards}
     <article class="esc"><h1><span class="es">Diseños eléctricos que pasan la revisión del operador.</span><span class="en">Electrical designs that clear utility review.</span></h1><p><span class="es">Sigue la corriente desde la montaña hasta la casa. En cada tramo hay un trabajo que hago por ti.</span><span class="en">Follow the current from the mountains to the home. Every stretch has a job I do for you.</span></p><div class="actions"><a class="btn" href="#contacto"><span class="es">Solicitar cotización</span><span class="en">Request a quote</span></a><a class="btn out" href="#servicios"><span class="es">Ver servicios</span><span class="en">See services</span></a></div></article>
     <article class="esc"><h2><span class="es">Todo empieza en la línea</span><span class="en">It all starts on the line</span></h2><p><span class="es">En media tensión se define de dónde te conectas. Reviso el punto de conexión y pido la factibilidad al operador de red.</span><span class="en">Medium voltage decides where you connect. I check the connection point and request feasibility from the utility.</span></p></article>
     <article class="esc"><h2><span class="es">Aquí 13,2 kV se vuelven 120/240 V</span><span class="en">Here 13.2 kV becomes 120/240 V</span></h2><p><span class="es">Calculo transformador, protecciones y puesta a tierra. Recibes la memoria y la declaración RETIE.</span><span class="en">I size the transformer, protection and grounding. You get the report and the RETIE declaration.</span></p></article>
-    <article class="esc luz"><h2><span class="es">Lo que no se ve también va en el plano</span><span class="en">What stays buried is on the drawing too</span></h2><p><span class="es">Ductos, cámaras y acometidas subterráneas, listos para radicar. Si el operador hace observaciones, las respondo hasta la aprobación.</span><span class="en">Ducts, manholes and underground service lines, ready to file. If the utility has comments, I answer them through to approval.</span></p></article>
-    <article class="esc luz"><h2><span class="es">A cada usuario, su medidor</span><span class="en">A meter for every user</span></h2><p><span class="es">Diseño el gabinete de medidores y las acometidas. Si vas a generar con paneles solares, tramito la conexión AGPE.</span><span class="en">I design the meter cabinet and service lines. If you plan to generate with solar panels, I file the AGPE connection.</span></p></article>
-    <article class="esc luz"><h2><span class="es">Y se enciende la luz</span><span class="en">And the lights come on</span></h2><p><span class="es">Cuéntame qué necesitas construir o legalizar.</span><span class="en">Tell me what you need to build or certify.</span></p><div class="actions"><a class="btn" href="#contacto"><span class="es">Solicitar cotización</span><span class="en">Request a quote</span></a><a class="btn out" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a></div></article>
+    <article class="esc"><h2><span class="es">Lo que no se ve también va en el plano</span><span class="en">What stays buried is on the drawing too</span></h2><p><span class="es">Ductos, cámaras y acometidas subterráneas, listos para radicar. Si el operador hace observaciones, las respondo hasta la aprobación.</span><span class="en">Ducts, manholes and underground service lines, ready to file. If the utility has comments, I answer them through to approval.</span></p></article>
+    <article class="esc"><h2><span class="es">A cada usuario, su medidor</span><span class="en">A meter for every user</span></h2><p><span class="es">Diseño el gabinete de medidores y las acometidas. Si vas a generar con paneles solares, tramito la conexión AGPE.</span><span class="en">I design the meter cabinet and service lines. If you plan to generate with solar panels, I file the AGPE connection.</span></p></article>
+    <article class="esc"><h2><span class="es">Y se enciende la luz</span><span class="en">And the lights come on</span></h2><p><span class="es">Cuéntame qué necesitas construir o legalizar.</span><span class="en">Tell me what you need to build or certify.</span></p><div class="actions"><a class="btn" href="#contacto"><span class="es">Solicitar cotización</span><span class="en">Request a quote</span></a><a class="btn out" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a></div></article>
     <div class="pista"><button id="auto" type="button" aria-pressed="false"><span class="sigue"><span class="es">Recorrer solo</span><span class="en">Play the journey</span></span><span class="alto"><span class="es">Detener</span><span class="en">Stop</span></span></button></div>
   </div>
 </section>
@@ -370,10 +370,11 @@ h2.in{animation:sweep .9s var(--ease) .15s forwards}
   <div>
     <div>© <span id="yr">2026</span> Difeme Soluciones · Colombia</div>
     <div><span class="es">Soluciones eléctricas</span><span class="en">Electrical solutions</span> · difeme2000@gmail.com</div>
+    <div><span class="es">Las escenas del recorrido son recreaciones en 3D, no fotos de proyectos.</span><span class="en">The journey scenes are 3D recreations, not project photos.</span></div>
   </div>
 </div></footer>
 
-<script src="js/recorrido.js"></script>
+<script src="js/recorrido.js?v=3"></script>
 <script>
 /* Enlace activo en la barra superior. */
 (function(){
